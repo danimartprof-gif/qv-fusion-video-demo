@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Stack — Quantum Ventures</title>
+<meta name="description" data-i18n-attr="content" data-i18n="meta.description" content="Dos divisiones: Quantum Venture construye tu negocio contigo, por invitación. Quantum Stack te da el sistema de IA para construirlo tú mismo.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/brand/qv-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#050505', mute:'#8b8b90', line:'rgba(255,255,255,.08)' },
+    fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['Inter','system-ui','sans-serif'] },
+  } } }
+</script>
+<style>
+  :root{
+    --bg:#050505; --panel:#0b0b0c; --panel-2:#0e0e10;
+    --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
+    --fg:#f5f5f5; --mute:#8b8b90;
+    --accent:#6d6dfb; --accent-dim:rgba(109,109,251,.18); --accent-ink:#0a0a12;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .display{font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-.03em}
+  .kicker{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.01em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+  .eyebrow .dot{width:6px;height:6px;border-radius:99px;background:var(--accent);box-shadow:0 0 10px var(--accent-dim)}
+  #partnership .eyebrow .dot{background:var(--mute);box-shadow:none}
+  .ghost-num{font-family:'Inter';font-weight:800;-webkit-text-stroke:1.5px rgba(255,255,255,.18);color:transparent}
+  .beam{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.16) 30%,rgba(255,255,255,.16) 70%,transparent);transform:translateX(-50%)}
+  .beam-glow{position:absolute;left:50%;top:8%;width:560px;height:560px;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(circle,var(--accent-dim),transparent 68%);filter:blur(30px);pointer-events:none}
+  .hero-photo{position:absolute;inset:0;background-image:url('/v2/assets/hero-glow.jpg');background-size:cover;background-position:center 60%;opacity:.55}
+  .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.2),var(--bg) 88%)}
+  .side-photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background-size:cover;background-position:center}
+  .grid-tex{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 40%,transparent 100%);pointer-events:none}
+  .btn-w{background:#f5f5f5;color:#050505;font-weight:700;box-shadow:0 6px 18px -8px rgba(0,0,0,.55);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s,filter .2s;position:relative;overflow:hidden;isolation:isolate}
+  .btn-w:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.06);box-shadow:0 10px 26px -10px rgba(0,0,0,.6),0 0 0 4px var(--accent-dim)}
+  .btn-w:active{transform:translateY(0) scale(.96);filter:brightness(.96)}
+  .btn-o{border:1px solid var(--line-strong);color:var(--fg);background:rgba(255,255,255,.02);transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden;isolation:isolate}
+  .btn-o:hover{transform:translateY(-2px) scale(1.02);background:rgba(255,255,255,.06);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+  .btn-o:active{transform:translateY(0) scale(.96);background:rgba(255,255,255,.04)}
+  .btn-w:focus-visible,.btn-o:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn-w:before,.btn-o:before{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);z-index:1;transition:left .55s cubic-bezier(.16,1,.3,1)}
+  .btn-o:before{background:linear-gradient(120deg,transparent,rgba(255,255,255,.16),transparent)}
+  .btn-w:hover:before,.btn-o:hover:before{left:130%}
+  .btn-w>*,.btn-o>*{position:relative;z-index:2}
+  /* consistent button sizing scale — always paired with .btn-w or .btn-o for color */
+  .btn-lg,.btn-md,.btn-sm{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.4rem;border-radius:8px;white-space:nowrap;letter-spacing:-.01em}
+  .btn-lg{padding:.7rem 1.5rem;font-size:.85rem;font-weight:700}
+  .btn-md{padding:.55rem 1.1rem;font-size:.78rem;font-weight:700}
+  .btn-sm{padding:.42rem .85rem;font-size:.72rem;font-weight:700}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+  section{border-top:1px solid var(--line)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+  .rowline{border-top:1px solid var(--line)}
+  /* bento pillar cards — unified neutral panel, differentiated only by a tag */
+  .pillar{border-radius:16px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden;min-height:400px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line)}
+  .pillar .tag{align-self:flex-start;display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mute)}
+  .pillar.p2 .tag{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-dim)}
+  /* service grid — flat neutral cards, icon carries the only color */
+  .svc{border-radius:16px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
+  .svc .ic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s}
+  .svc-1,.svc-2,.svc-3,.svc-4,.svc-5,.svc-6,.svc-7,.svc-8{background:var(--panel)}
+  /* pillars: sequential process feel with connecting line + interactive hover */
+  .pillars-grid{position:relative}
+  .pillars-grid .svc{cursor:default}
+  .pillars-grid .svc:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 24px 48px -24px var(--accent-dim)}
+  .pillars-grid .svc:hover .ic{transform:scale(1.15) rotate(-6deg);background:var(--accent-dim);border-color:transparent}
+  .pillars-grid .svc:hover .step-badge{background:var(--accent);color:#fff}
+  .step-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-size:.66rem;font-weight:800;transition:background .3s,color .3s}
+  .pillars-grid .svc:not(:last-child):after{content:"";position:absolute;top:37px;right:-1.35rem;width:1.1rem;height:1px;background:var(--line-strong);display:none}
+  @media(min-width:1024px){.pillars-grid .svc:not(:last-child):after{display:block}}
+  /* guarantee banner — neutral panel, accent only on badge */
+  .guarantee{border-radius:16px;padding:clamp(24px,3.5vw,36px);background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+  .guarantee .badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:6px}
+  /* imagine examples */
+  .imagine{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .imagine .tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .tag-pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.82rem;color:var(--fg);font-weight:500}
+  /* product mockup — visual proof instead of more text */
+  .mockup-frame{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+  .mockup-bar{display:flex;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .mockup-bar span.dot-sm{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.15);flex:0 0 auto}
+  .mockup-bar .who{width:auto;height:auto;border-radius:0;background:none;margin-left:10px;font-size:.76rem;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+  .mockup-body{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:10px}
+  .chat-bubble{max-width:78%;padding:11px 16px;border-radius:14px;font-size:.88rem;line-height:1.55}
+  .chat-bubble.in{align-self:flex-start;background:rgba(255,255,255,.06);color:var(--fg);border-bottom-left-radius:4px}
+  .chat-bubble.out{align-self:flex-end;background:var(--accent);color:#fff;font-weight:500;border-bottom-right-radius:4px}
+  .chat-bubble.out.tg{background:var(--accent)}
+  .chat-bubble.out .ticks{display:inline-flex;margin-left:6px;color:#53bdeb;font-weight:800;letter-spacing:-3px;vertical-align:middle}
+  .mockup-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:20px;border-top:1px solid var(--line)}
+  .mockup-stats .n{font-family:'Inter';font-weight:800;font-size:1.5rem;color:var(--fg)}
+  .mockup-stats .l{font-size:.66rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  /* dashboard mockup */
+  .dash-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .dash-card .dl{font-size:.64rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+  .dash-card .dv{font-family:'Inter';font-weight:800;font-size:1.35rem;margin-top:6px;color:var(--fg)}
+  .dash-card .dd{font-size:.72rem;margin-top:4px;font-weight:600;color:var(--accent)}
+  .dash-chart{display:flex;align-items:flex-end;gap:8px;height:80px;padding-top:18px;border-top:1px solid var(--line)}
+  .dash-chart .bar{flex:1;background:var(--accent);border-radius:4px 4px 2px 2px;opacity:.9}
+  .dash-leads{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .dash-leads .t{font-size:.64rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  .dash-lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:9px 0;border-top:1px solid var(--line)}
+  .dash-lead:first-of-type{border-top:none;padding-top:0}
+  .dash-lead .nm{font-size:.74rem;line-height:1.35;color:var(--fg);font-weight:600;flex:1 1 130px;min-width:0}
+  .dash-lead .tg-pill{font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;flex:0 0 auto;background:rgba(255,255,255,.06);color:var(--mute);border:1px solid var(--line)}
+  .dash-lead .tg-pill.new{background:var(--accent-dim);color:var(--accent);border-color:transparent}
+  .dash-lead .tg-pill.qual{background:rgba(255,255,255,.08);color:var(--fg)}
+  .dash-lead .tg-pill.client{background:rgba(255,255,255,.06);color:var(--mute)}
+  .dash-lead .tg-pill.alert{background:rgba(239,68,68,.15);color:#f87171;border-color:transparent}
+  .slogan-line{font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
+  /* process connected steps */
+  .proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:34px}
+  @media(max-width:900px){.proc{grid-template-columns:1fr;gap:14px}}
+  .proc .st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;position:relative;margin:0 -1px}
+  .proc .st:not(:last-child):after{content:"";position:absolute;right:-1px;top:50%;width:14px;height:1px;background:var(--line-strong);display:none}
+  @media(min-width:901px){.proc .st:not(:last-child):after{display:block}}
+  /* pricing */
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+  .tier.feat{border-color:var(--accent);background:var(--panel-2)}
+  .tier .price{font-family:'Inter';font-weight:800;font-size:2.5rem}
+  .tier li{display:flex;gap:10px;font-size:.92rem;color:#c9cdd3;padding:7px 0}
+  .tier li:before{content:"✓";color:var(--accent);font-weight:700}
+  /* storytelling path — two-chapter narrative CTA, distinct from card/pillar/svc patterns */
+  .story-path{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:start}
+  @media(max-width:900px){.story-path{grid-template-columns:1fr}}
+  .story-chapter{padding:4px 6px}
+  .story-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .story-divider{display:flex;align-items:center;justify-content:center;position:relative;padding:0 32px;min-width:64px}
+  .story-divider:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line-strong)}
+  .story-divider span{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line-strong);color:var(--mute);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:8px 10px;border-radius:99px}
+  @media(max-width:900px){.story-divider{padding:26px 0;min-width:0}.story-divider:before{top:50%;bottom:auto;left:0;right:0;width:auto;height:1px}}
+  .story-link{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.05rem;color:var(--fg);position:relative;margin-top:1.9rem;padding-bottom:4px}
+  .story-link .arrow{transition:transform .3s cubic-bezier(.16,1,.3,1);color:var(--accent)}
+  .story-link:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line-strong);transform:scaleX(.28);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s}
+  .story-link:hover{color:var(--accent)}
+  .story-link:hover:after{transform:scaleX(1);background:var(--accent)}
+  .story-link:hover .arrow{transform:translateX(6px)}
+  /* toast */
+  #toast{position:fixed;left:20px;bottom:20px;z-index:60;background:var(--panel);border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;max-width:320px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  #toast.show{transform:translateY(0)}
+  #toast .ok{width:26px;height:26px;border-radius:99px;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:13px}
+  /* footer */
+  footer{background:linear-gradient(180deg,#0a0a0b,#050505 70%);position:relative;overflow:hidden;border-top:1px solid var(--line)}
+  footer:before{content:"";position:absolute;left:50%;top:-20%;width:600px;height:400px;transform:translateX(-50%);background:radial-gradient(ellipse,var(--accent-dim),transparent 70%);opacity:.5;pointer-events:none}
+  nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  /* language switch */
+  .lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .lang-switch button{padding:.3rem .55rem;border-radius:6px;font-size:.68rem;font-weight:700;letter-spacing:.03em;color:var(--mute);transition:color .2s,background .2s}
+  .lang-switch button:hover{color:var(--fg)}
+  .lang-switch button.active{color:#fff;background:var(--accent)}
+  .lang-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* persistent venture-builder vs sistemas scroll indicator */
+  #scrollTag{position:fixed;top:96px;left:24px;z-index:40;padding:8px 16px;border-radius:999px;background:rgba(10,10,11,.85);backdrop-filter:blur(10px);border:1px solid var(--line-strong);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);opacity:0;transform:translateX(-14px);transition:opacity .35s,transform .35s,color .3s,border-color .3s;pointer-events:none}
+  #scrollTag.show{opacity:1;transform:translateX(0)}
+  #scrollTag.mode-sistemas{color:var(--accent);border-color:var(--accent-dim)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap flex items-center h-[72px] gap-5">
+  <a href="/v2/" class="flex items-center gap-2 shrink-0"><img src="/assets/brand/qv-mark.svg" style="height:26px" alt="Quantum Ventures"><span class="display font-bold text-sm hidden sm:block">QUANTUM VENTURES</span></a>
+  <div class="hidden lg:flex items-center gap-7 text-sm text-mute ml-4">
+    <a href="/v2/quantum-venture/" class="hover:text-white transition" data-i18n="nav.partnership">Quantum Venture</a>
+    <a href="/v2/quantum-stack/" class="hover:text-white transition" data-i18n="nav.sistemas">Quantum Stack</a>
+  </div>
+  <div class="ml-auto flex items-center gap-3">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+    <a href="/v2/diagnostico/" class="btn-w btn-sm" data-i18n="nav.cta">Hablemos</a>
+  </div>
+</div></nav>
+
+<div id="scrollTag" class="hidden lg:block"></div>
+
+<!-- PILLAR 2: SISTEMAS DE IA -->
+<section id="sistemas" class="pt-32 pb-24 sm:pt-40 sm:pb-32 relative overflow-hidden"><div class="hero-photo" style="opacity:.35"></div><div class="wrap relative">
+  <div class="grid lg:grid-cols-[1fr_300px] gap-10 items-start">
+    <div>
+      <span class="eyebrow reveal"><span class="dot"></span><span data-i18n="sistemas.eyebrow">03 · Quantum Stack</span></span>
+      <h2 class="display reveal text-4xl sm:text-6xl font-bold leading-tight mt-6 max-w-3xl" data-i18n="sistemas.h2">Más facturación, más margen, más tiempo.</h2>
+      <p class="reveal text-mute text-lg mt-5 max-w-2xl" data-i18n="sistemas.p"><span class="text-white font-medium">Te instalamos toda la infraestructura</span> — y la metodología para que la operes al 100%. No es un chatbot, y no lo operamos nosotros por ti: eso es el partnership. Cada euro rinde más, y tu tiempo se libera para lo único que nadie puede hacer por ti: crear.</p>
+    </div>
+    <div class="side-photo reveal hidden lg:block" style="background-image:url('/v2/assets/reach.jpg')"></div>
+  </div>
+
+  <p class="kicker reveal text-xl sm:text-2xl text-white/85 mt-10" data-i18n="pillars.kicker">Qué incluye, de principio a fin.</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6 reveal pillars-grid">
+    <div class="svc svc-1"><div class="flex items-center"><span class="step-badge">01</span></div><div><h4 class="display font-bold text-lg mt-4" data-i18n="pillars.p1.h4">Auditoría completa</h4><p class="text-white/80 text-sm mt-2" data-i18n="pillars.p1.p">¿Por dónde se te escapa el dinero? Vemos tu negocio entero antes de tocar nada — orden, procesos, herramientas, cuellos de botella.</p><p class="text-xs mt-3 font-semibold text-[#6d6dfb]" data-i18n="pillars.p1.out">→ Entrega: informe de prioridades</p></div></div>
+    <div class="svc svc-4"><div class="flex items-center"><span class="step-badge">02</span></div><div><h4 class="display font-bold text-lg mt-4" data-i18n="pillars.p2.h4">Implementación de IA</h4><p class="text-white/80 text-sm mt-2" data-i18n="pillars.p2.p">Captación, onboarding, seguimiento, ventas — todo lo que hoy gestionas a mano (o no gestionas), automatizado de punta a punta.</p><p class="text-xs mt-3 font-semibold text-[#6d6dfb]" data-i18n="pillars.p2.out">→ Entrega: agentes activos en días</p></div></div>
+    <div class="svc svc-2"><div class="flex items-center"><span class="step-badge">03</span></div><div><h4 class="display font-bold text-lg mt-4" data-i18n="pillars.p3.h4">Dashboards personalizados</h4><p class="text-white/80 text-sm mt-2" data-i18n="pillars.p3.p">Deja de improvisar mirando la cuenta bancaria. Panel a medida con tus métricas reales — ves el impacto, no lo intuyes.</p><p class="text-xs mt-3 font-semibold text-[#6d6dfb]" data-i18n="pillars.p3.out">→ Entrega: panel + acceso por Telegram</p></div></div>
+    <div class="svc svc-6"><div class="flex items-center"><span class="step-badge">04</span></div><div><h4 class="display font-bold text-lg mt-4" data-i18n="pillars.p4.h4">Actualización constante</h4><p class="text-white/80 text-sm mt-2" data-i18n="pillars.p4.p">La IA cambia cada mes y quedarte atrás sale caro. Nosotros integramos las herramientas nuevas por ti.</p><p class="text-xs mt-3 font-semibold text-[#6d6dfb]" data-i18n="pillars.p4.out">→ Entrega: revisión mensual incluida</p></div></div>
+  </div>
+
+  <div class="mockup-frame reveal mt-10 max-w-xl">
+    <div class="mockup-bar"><span class="dot-sm"></span><span class="dot-sm"></span><span class="dot-sm"></span><span class="who" data-i18n="mockup.who">Agente de Retención · WhatsApp</span></div>
+    <div class="mockup-body">
+      <div class="chat-bubble in" data-i18n="mockup.msg1">Quiero cancelar mi plan este mes 😕</div>
+      <div class="chat-bubble out" data-i18n="mockup.msg2">Antes de nada — ¿precio o resultados? Te dejo 2 meses al precio de 1 si sigues 🔥<span class="ticks">✓✓</span></div>
+      <div class="chat-bubble in" data-i18n="mockup.msg3">Va, dame esa oferta</div>
+      <div class="chat-bubble out" data-i18n="mockup.msg4">Hecho ✅ Oferta aplicada, tu plan sigue activo. Cliente salvado sin que muevas un dedo.<span class="ticks">✓✓</span></div>
+      <div class="mockup-stats">
+        <div><div class="n">24/7</div><div class="l" data-i18n="mockup.stat1">Respuesta</div></div>
+        <div><div class="n">&lt;10s</div><div class="l" data-i18n="mockup.stat2">Tiempo medio</div></div>
+        <div><div class="n">3.100€</div><div class="l" data-i18n="mockup.stat3">Salvados este mes</div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="kicker reveal text-xl sm:text-2xl text-white/85 mt-14" data-i18n="sistemas.mobile.kicker">Todo tu negocio, en el bolsillo.</p>
+  <div class="card reveal mt-6 p-7 sm:p-9">
+    <p class="text-white/85 text-lg leading-relaxed max-w-2xl" data-i18n="sistemas.mobile.p">Email, calendarios, tareas, campañas, datos de clientes, alertas, feedback, revisiones — todo, en un mismo sitio, desde el móvil. Sin abrir seis apps distintas para saber cómo va tu negocio hoy.</p>
+    <div class="flex flex-wrap gap-2 mt-6">
+      <span class="tag-pill" data-i18n="sistemas.mobile.t1">Email</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t2">Calendarios</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t3">Tareas</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t4">Campañas</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t5">Datos de clientes</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t6">Alertas</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t7">Feedback</span>
+      <span class="tag-pill" data-i18n="sistemas.mobile.t8">Revisiones</span>
+    </div>
+  </div>
+
+  <p class="kicker reveal text-xl sm:text-2xl text-white/85 mt-14" data-i18n="dash.kicker">Tu perfil de creador, en un panel — con datos que antes no medías.</p>
+  <div class="mockup-frame reveal mt-6 max-w-4xl">
+    <div class="mockup-bar"><span class="dot-sm"></span><span class="dot-sm"></span><span class="dot-sm"></span><span class="who" data-i18n="dash.who">Panel de control · Perfil de influencer</span></div>
+    <div class="mockup-body">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="dash-card"><div class="dl" data-i18n="dash.followers">Nuevos seguidores</div><div class="dv">+1.240</div><div class="dd">+8%</div></div>
+        <div class="dash-card"><div class="dl" data-i18n="dash.unfollows">Dejaron de seguir</div><div class="dv">86</div><div class="dd">-15%</div></div>
+        <div class="dash-card"><div class="dl" data-i18n="dash.engagement">Engagement medio</div><div class="dv">6,8%</div><div class="dd">+1,2%</div></div>
+        <div class="dash-card"><div class="dl" data-i18n="dash.roas">ROAS en anuncios</div><div class="dv">4,2x</div><div class="dd">+0,6</div></div>
+      </div>
+      <div class="grid lg:grid-cols-[1fr_240px] gap-5 mt-5">
+        <div class="dash-chart">
+          <div class="bar" style="height:38%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:46%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:84%"></div><div class="bar" style="height:100%"></div>
+        </div>
+        <div class="dash-leads">
+          <div class="t" data-i18n="dash.activityTitle">Actividad reciente</div>
+          <div class="dash-lead"><span class="nm" data-i18n="dash.act1">Colaboración de marca cerrada</span><span class="tg-pill new" data-i18n="dash.tagNew">Nuevo</span></div>
+          <div class="dash-lead"><span class="nm" data-i18n="dash.act2">Post viral: +12k likes</span><span class="tg-pill qual" data-i18n="dash.tagFeatured">Destacado</span></div>
+          <div class="dash-lead"><span class="nm" data-i18n="dash.act3">3 comentarios negativos detectados</span><span class="tg-pill alert" data-i18n="dash.tagAlert">Alerta</span></div>
+        </div>
+      </div>
+      <p class="text-xs text-mute mt-4" data-i18n="dash.caption">Crecimiento de seguidores — últimas 7 semanas.</p>
+    </div>
+  </div>
+
+  <p class="kicker reveal text-xl sm:text-2xl text-white/85 mt-14" data-i18n="tg.kicker">Tu panel, también desde tu propio bot de Telegram.</p>
+  <div class="mockup-frame reveal mt-6 max-w-xl">
+    <div class="mockup-bar"><span class="dot-sm"></span><span class="dot-sm"></span><span class="dot-sm"></span><span class="who" data-i18n="tg.who">Tu bot · Telegram</span></div>
+    <div class="mockup-body">
+      <div class="chat-bubble out tg" data-i18n="tg.msg1">Buenos días 👋 ¿qué tengo hoy?<span class="ticks">✓✓</span></div>
+      <div class="chat-bubble in" data-i18n="tg.msg2">Ya revisé tu correo de esta noche — esto es lo importante:</div>
+      <div class="chat-bubble in" data-i18n="tg.msg3">📋 Tareas de hoy: llamada con Marco a las 11h · enviar propuesta a Estudio Nova · responder la factura de Laura</div>
+      <div class="chat-bubble in" data-i18n="tg.msg4">📈 Altas esta semana: 6 clientes nuevos (2 por Instagram, 4 por referidos) — MRR +18%</div>
+      <div class="chat-bubble in" data-i18n="tg.msg5">⏰ Pendiente: Ana lleva 5 días sin confirmar la renovación y Jordan no ha enviado el material de su sesión — ¿aviso a los dos?</div>
+      <div class="chat-bubble out tg" data-i18n="tg.msg6">Sí, adelante<span class="ticks">✓✓</span></div>
+      <div class="chat-bubble in" data-i18n="tg.msg7">Hecho ✅ Avisos enviados a Ana y Jordan — te digo en cuanto respondan.</div>
+    </div>
+  </div>
+
+  <p class="kicker reveal text-xl sm:text-2xl text-white/85 mt-14" data-i18n="sistemas.examples.kicker">Ejemplos reales — funcionan igual para un coach online que para una agencia que escala.</p>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 reveal">
+    <div class="svc svc-7">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc7.h4">Lanzamientos y estrategia de venta</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc7.p">Calendario, oferta y copy listos para ejecutar, no para improvisar.</p></div>
+    </div>
+    <div class="svc svc-1">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc1.h4">Resolución de dudas 24/7</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc1.p">Responde dudas repetidas por WhatsApp o IG al instante.</p></div>
+    </div>
+    <div class="svc svc-2">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc2.h4">Revisión de entregables</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc2.p">Analiza el trabajo enviado por el cliente y da el primer feedback.</p></div>
+    </div>
+    <div class="svc svc-3">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc3.h4">Formularios y onboarding</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc3.p">Ficha completa de cada cliente nuevo, automáticamente.</p></div>
+    </div>
+    <div class="svc svc-4">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc4.h4">Seguimiento y check-ins</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc4.p">Pide avances y avisa de quién se está desenganchando.</p></div>
+    </div>
+    <div class="svc svc-5">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc5.h4">Captación de clientes</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc5.p">Cualifica el lead y agenda la llamada por ti.</p></div>
+    </div>
+    <div class="svc svc-6">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc6.h4">Ventas y cobros</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc6.p">Envía el cobro y recupera carritos abandonados solo.</p></div>
+    </div>
+    <div class="svc svc-8">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc8.h4">Contabilidad y reporting</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc8.p">Resumen claro de dónde ganas y dónde pierdes dinero.</p></div>
+    </div>
+    <div class="svc svc-1">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc9.h4">Recordatorios y confirmación de citas</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc9.p">Avisa, confirma y reagenda automáticamente — se acabaron las faltas de última hora.</p></div>
+    </div>
+    <div class="svc svc-2">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc10.h4">Encuestas y feedback automático</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc10.p">Pide feedback tras cada entrega o compra y detecta insatisfacción antes de que se vaya.</p></div>
+    </div>
+    <div class="svc svc-3">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc11.h4">Gestión de stock e inventario</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc11.p">Avisa de roturas de stock y reordena antes de que sea tarde.</p></div>
+    </div>
+    <div class="svc svc-5">
+      <div><h4 class="display font-bold text-lg mt-4" data-i18n="svc12.h4">Soporte multiidioma 24/7</h4><p class="text-white/80 text-sm mt-2" data-i18n="svc12.p">Atiende a clientes en su idioma, sin contratar a nadie más.</p></div>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-6 mt-10 reveal">
+    <div class="card p-7">
+      <h3 class="display font-bold text-lg" style="color:#6d6dfb" data-i18n="fit.yes.h3">Esto es para ti si...</h3>
+      <ul class="mt-4 space-y-2 text-sm text-white/80">
+        <li data-i18n="fit.yes.li1">◆ Eres coach online (fitness, negocio, idiomas, lo que sea) y contestas las mismas preguntas cada día</li>
+        <li data-i18n="fit.yes.li2">◆ Diriges una agencia y la captación u onboarding te quita más tiempo del que factura</li>
+        <li data-i18n="fit.yes.li3">◆ Tienes clientes recurrentes y no sabes quién está a punto de irse hasta que ya se ha ido</li>
+        <li data-i18n="fit.yes.li4">◆ Facturas ya de forma estable y quieres escalar sin montar un equipo entero</li>
+      </ul>
+    </div>
+    <div class="card p-7">
+      <h3 class="display font-bold text-lg text-mute" data-i18n="fit.no.h3">Esto NO es para ti si...</h3>
+      <ul class="mt-4 space-y-2 text-sm text-white/60">
+        <li data-i18n="fit.no.li1">◆ Todavía no tienes clientes ni un servicio definido</li>
+        <li data-i18n="fit.no.li2">◆ Buscas un chatbot barato de plantilla, no un sistema a medida</li>
+        <li data-i18n="fit.no.li3">◆ No estás dispuesto a delegar ningún proceso de tu negocio</li>
+        <li data-i18n="fit.no.li4">◆ Quieres resultados sin cambiar nada de cómo operas hoy</li>
+      </ul>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- PROCESS -->
+<section id="proceso" class="py-24 sm:py-32"><div class="wrap">
+  <span class="eyebrow reveal"><span class="dot"></span><span data-i18n="proceso.eyebrow">Cómo trabajamos</span></span>
+  <h2 class="display reveal text-3xl sm:text-5xl font-bold leading-tight mt-4 max-w-3xl" data-i18n="proceso.h2">Del diagnóstico al sistema funcionando en tus manos.</h2>
+  <p class="reveal text-mute text-lg mt-5 max-w-2xl" data-i18n="proceso.p">Este es el camino de Quantum Stack — al final, el sistema es tuyo y lo operas tú. Nosotros te acompañamos en cada fase.</p>
+
+  <div class="proc reveal">
+    <div class="st"><div class="ghost-num text-3xl">01</div><h4 class="display font-bold mt-3" data-i18n="proceso.s1.h4">Auditoría en 48h</h4><p class="text-mute text-sm mt-2" data-i18n="proceso.s1.p">Rellenas la secuencia de <a href="/v2/diagnostico/" class="text-white underline decoration-white/30 hover:decoration-white">formularios de diagnóstico</a> y recibes tu auditoría completa en menos de 48h.</p></div>
+    <div class="st"><div class="ghost-num text-3xl">02</div><h4 class="display font-bold mt-3" data-i18n="proceso.s2.h4">Diseñamos</h4><p class="text-mute text-sm mt-2" data-i18n="proceso.s2.p">Con tu contexto, diseñamos qué agentes instalar primero y en qué orden.</p></div>
+    <div class="st"><div class="ghost-num text-3xl">03</div><h4 class="display font-bold mt-3" data-i18n="proceso.s3.h4">Implementamos</h4><p class="text-mute text-sm mt-2" data-i18n="proceso.s3.p">Reunión de implementación física del sistema: datos sensibles, conexiones y accesos (MCPs, CRM, canales).</p></div>
+    <div class="st"><div class="ghost-num text-3xl">04</div><h4 class="display font-bold mt-3" data-i18n="proceso.s4.h4">Manual</h4><p class="text-mute text-sm mt-2" data-i18n="proceso.s4.p">Te entregamos el manual de utilización — tú operas el sistema desde el día 1.</p></div>
+    <div class="st"><div class="ghost-num text-3xl">05</div><h4 class="display font-bold mt-3" data-i18n="proceso.s5.h4">Soporte</h4><p class="text-mute text-sm mt-2" data-i18n="proceso.s5.p">Seguimiento, mantenimiento y soporte continuo mientras lo operas tú.</p></div>
+  </div>
+</div></section>
+
+<!-- OFFER (closing) -->
+<section class="py-24 sm:py-32"><div class="wrap">
+  <div class="guarantee reveal mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 justify-between">
+    <div>
+      <span class="badge" data-i18n="sistemas.g.badge">Oferta con garantía</span>
+      <p class="display text-2xl sm:text-3xl font-bold mt-4" data-i18n="sistemas.g.h3">Si en 2 meses no tienes más beneficio y más horas libres, te devolvemos el 100%.</p>
+      <p class="text-white/70 text-sm mt-3 max-w-xl" data-i18n="sistemas.g.p">Sin letra pequeña. No pagas por promesas, pagas cuando te funciona — el riesgo es nuestro. Tú no arriesgas nada.</p>
+    </div>
+    <a href="/v2/diagnostico/" class="btn-w btn-lg shrink-0" data-i18n="sistemas.g.cta">Quiero esta garantía →</a>
+  </div>
+</div></section>
+
+<footer class="relative pt-20 pb-10"><div class="wrap relative">
+  <div class="grid sm:grid-cols-4 gap-10">
+    <div class="sm:col-span-2">
+      <img src="/assets/brand/qv-lockup.png" style="height:28px" alt="Quantum Ventures">
+    </div>
+    <div>
+      <div class="text-xs font-bold uppercase tracking-widest text-white/60" data-i18n="footer.negocio">Negocio</div>
+      <div class="mt-3 space-y-2 text-sm text-white/80">
+        <div><a href="/v2/quantum-venture/" class="hover:text-white" data-i18n="nav.partnership">Quantum Venture</a></div>
+        <div><a href="/v2/quantum-stack/" class="hover:text-white" data-i18n="nav.sistemas">Quantum Stack</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="text-xs font-bold uppercase tracking-widest text-white/60" data-i18n="footer.contacto">Contacto</div>
+      <div class="mt-3 space-y-2 text-sm text-white/80">
+        <div>hola@quantumventures.io</div>
+        <div><a href="/v2/diagnostico/" class="hover:text-white" data-i18n="footer.hablemos">Hablemos →</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 mt-14 pt-6 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+    <span>© <span id="year"></span> Quantum Ventures</span>
+    <span data-i18n="footer.bottom">Quantum Venture · Quantum Stack</span>
+  </div>
+</div></footer>
+
+<div id="toast"><div class="ok">✓</div><div><div class="text-sm font-semibold" data-i18n="toast.name">Un coach online</div><div class="text-xs text-mute" data-i18n="toast.action">activó su Agente de Retención hace 6 min</div></div></div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver'in window){const io=new IntersectionObserver((es)=>{es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -8% 0px'});rv.forEach(el=>io.observe(el));setTimeout(()=>rv.forEach(el=>el.classList.add('in')),2500)}else{rv.forEach(el=>el.classList.add('in'))}
+setTimeout(()=>{const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),7000)},3500);
+
+// ===== i18n =====
+const I18N = {
+  es: {
+    "meta.title":"Quantum Ventures — Quantum Venture & Quantum Stack para creadores",
+    "meta.description":"Dos divisiones: Quantum Venture construye tu negocio contigo, por invitación. Quantum Stack te da el sistema de IA para construirlo tú mismo.",
+    "nav.partnership":"Quantum Venture","nav.sistemas":"Quantum Stack","nav.precios":"Precios","nav.proceso":"Cómo trabajamos","nav.cta":"Hablemos",
+    "slogan":"Auditamos. Automatizamos. Medimos. Evolucionamos.",
+    "fusion.eyebrow":"La tesis","fusion.h2":"Dos átomos. Una fusión.","fusion.p":"En el núcleo de una estrella, dos átomos ligeros se funden en uno solo bajo presión extrema — y liberan más energía de la que ninguno tenía por separado. No sucede con cualquier átomo: solo bajo las condiciones adecuadas.",
+    "fusion.result":"Esa energía no es simbólica: es contenido que se vuelve producto, audiencia que se vuelve negocio, negocio que se vuelve imperio.",
+    "hero.eyebrow":"QUANTUM VENTURE · QUANTUM STACK",
+    "hero.h1":"La firma privada que convierte<br>tu audiencia en patrimonio.",
+    "hero.sub":"Quantum Venture construye tu negocio contigo. Quantum Stack te da el sistema para construirlo tú mismo.",
+    "hero.cta1":"Agenda una llamada →","hero.cta2":"Cuéntanos tu caso",
+    "hero.stat1":"70M+","hero.stat1l":"Seguidores en la red de socios","hero.stat2":"Equity","hero.stat2l":"Sin fee fijo en partnerships","hero.stat3":"24/7","hero.stat3l":"Agentes de IA operando","hero.stat4":"&lt;2h","hero.stat4l":"Setup del primer agente",
+    "split.eyebrow":"01 · Dos caminos","split.h2":"Tú creas, nosotros activamos tu potencial.",
+    "split.p":"A <span class=\"text-white font-medium\">Quantum Venture</span> se accede por selección — elegimos con quién construir para explotar al máximo su marca personal, aunque puedes aplicar si crees que encajas. <span class=\"text-white font-medium\">Quantum Stack</span> está abierto a cualquier negocio que quiera escalar ya.",
+    "split.p1.tag":"Exclusivo · Por invitación","split.p1.h3":"Quantum Venture",
+    "split.p1.p":"Elegimos un puñado de creadores al año. Sin honorarios fijos — ganamos cuando tú ganas. Construimos y operamos la empresa entera a tu alrededor: tú apareces y creas.",
+    "split.p1.li1":"◆ Sin honorarios fijos — nuestro incentivo eres tú, facturando más","split.p1.li2":"◆ Equipo completo operando tu negocio a diario","split.p1.li3":"◆ Selección por invitación, plazas muy limitadas al año","split.p1.cta":"Ver Quantum Venture →",
+    "split.p2.tag":"Para cualquier negocio que quiera empezar","split.p2.h3":"Quantum Stack",
+    "split.p2.p":"Te damos el sistema completo — tú lo operas, al 100% de eficiencia. Menos coste, más facturación, más horas libres. Con garantía de resultado.",
+    "split.p2.li1":"◆ Tú lo operas — nosotros te damos la infraestructura y el manual","split.p2.li2":"◆ Si no aumentas tu facturación en 2 meses, te devolvemos todo","split.p2.li3":"◆ Se instala sobre tus canales actuales (WhatsApp, IG, email)","split.p2.cta":"Ver Quantum Stack →",
+    "partnership.eyebrow":"Quantum Venture","partnership.h2":"Tú creas. Nosotros construimos la empresa.",
+    "partnership.p":"Quantum Venture es nuestra división de venture building. Elegimos nosotros a la mayoría de los creadores con los que construimos, para explotar al máximo el potencial de su marca personal — pero si la tuya ya tiene tracción real, puedes solicitar formar parte. Una vez dentro, ponemos nuestro equipo, nuestro capital de trabajo y nuestro riesgo al servicio de tu negocio, a cambio de una parte de lo que construimos juntos.",
+    "partnership.c1.h3":"Producto y comunidad","partnership.c1.p":"Diseñamos y operamos la membresía, el infoproducto o el 1:1 escalado con procesos y equipo dedicado, no con tu tiempo libre.",
+    "partnership.c2.h3":"Adquisición y ventas","partnership.c2.p":"Meta Ads, funnel, setters y closers propios. Cada lead entra en un pipeline con seguimiento diario, no en tu bandeja de DMs sin responder.",
+    "partnership.c3.h3":"Marca y expansión","partnership.c3.p":"De un producto a un portfolio de ingresos: relanzamientos programados, nuevas líneas, nuevas marcas bajo tu nombre.",
+    "partnership.fit.h3":"¿Encajas en el perfil?","partnership.fit.p":"Buscamos creadores con audiencia real, algo que ya vender (o casi) y voluntad de construir algo grande — no un lanzamiento puntual ni un experimento de fin de semana.","partnership.fit.cta":"Aplicar al partnership →",
+    "sistemas.eyebrow":"Quantum Stack","sistemas.h2":"Más facturación, más margen, más tiempo.",
+    "sistemas.p":"<span class=\"text-white font-medium\">Te instalamos toda la infraestructura</span> — y la metodología para que la operes al 100%. No es un chatbot, y no lo operamos nosotros por ti: eso es el partnership. Cada euro rinde más, y tu tiempo se libera para lo único que nadie puede hacer por ti: crear.",
+    "pillars.kicker":"Qué incluye, de principio a fin.",
+    "pillars.p1.h4":"Auditoría completa","pillars.p1.p":"¿Por dónde se te escapa el dinero? Vemos tu negocio entero antes de tocar nada — orden, procesos, herramientas, cuellos de botella.","pillars.p1.out":"→ Entrega: informe de prioridades",
+    "pillars.p2.h4":"Implementación de IA","pillars.p2.p":"Captación, onboarding, seguimiento, ventas — todo lo que hoy gestionas a mano (o no gestionas), automatizado de punta a punta.","pillars.p2.out":"→ Entrega: agentes activos en días",
+    "pillars.p3.h4":"Dashboards personalizados","pillars.p3.p":"Deja de improvisar mirando la cuenta bancaria. Panel a medida con tus métricas reales — ves el impacto, no lo intuyes.","pillars.p3.out":"→ Entrega: panel + acceso por Telegram",
+    "pillars.p4.h4":"Actualización constante","pillars.p4.p":"La IA cambia cada mes y quedarte atrás sale caro. Nosotros integramos las herramientas nuevas por ti.","pillars.p4.out":"→ Entrega: revisión mensual incluida",
+    "mockup.who":"Agente de Retención · WhatsApp","mockup.msg1":"Quiero cancelar mi plan este mes 😕","mockup.msg2":"Antes de nada — ¿precio o resultados? Te dejo 2 meses al precio de 1 si sigues 🔥<span class=\"ticks\">✓✓</span>","mockup.msg3":"Va, dame esa oferta","mockup.msg4":"Hecho ✅ Oferta aplicada, tu plan sigue activo. Cliente salvado sin que muevas un dedo.<span class=\"ticks\">✓✓</span>","mockup.stat1":"Respuesta","mockup.stat2":"Tiempo medio","mockup.stat3":"Salvados este mes",
+    "sistemas.g.badge":"Oferta con garantía","sistemas.g.h3":"Si en 2 meses no tienes más beneficio y más horas libres, te devolvemos el 100%.",
+    "sistemas.g.p":"Sin letra pequeña. No pagas por promesas, pagas cuando te funciona — el riesgo es nuestro. Tú no arriesgas nada.","sistemas.g.cta":"Quiero esta garantía →",
+    "sistemas.mobile.kicker":"Todo tu negocio, en el bolsillo.","sistemas.mobile.p":"Email, calendarios, tareas, campañas, datos de clientes, alertas, feedback, revisiones — todo, en un mismo sitio, desde el móvil. Sin abrir seis apps distintas para saber cómo va tu negocio hoy.",
+    "sistemas.mobile.t1":"Email","sistemas.mobile.t2":"Calendarios","sistemas.mobile.t3":"Tareas","sistemas.mobile.t4":"Campañas","sistemas.mobile.t5":"Datos de clientes","sistemas.mobile.t6":"Alertas","sistemas.mobile.t7":"Feedback","sistemas.mobile.t8":"Revisiones",
+    "dash.kicker":"Tu perfil de creador, en un panel — con datos que antes no medías.","dash.who":"Panel de control · Perfil de influencer","dash.followers":"Nuevos seguidores","dash.unfollows":"Dejaron de seguir","dash.engagement":"Engagement medio","dash.roas":"ROAS en anuncios","dash.caption":"Crecimiento de seguidores — últimas 7 semanas.",
+    "dash.activityTitle":"Actividad reciente","dash.tagNew":"Nuevo","dash.tagFeatured":"Destacado","dash.tagAlert":"Alerta",
+    "dash.act1":"Colaboración de marca cerrada","dash.act2":"Post viral: +12k likes","dash.act3":"3 comentarios negativos detectados",
+    "tg.kicker":"Tu panel, también desde tu propio bot de Telegram.","tg.who":"Tu bot · Telegram","tg.msg1":"Buenos días 👋 ¿qué tengo hoy?<span class=\"ticks\">✓✓</span>","tg.msg2":"Ya revisé tu correo de esta noche — esto es lo importante:","tg.msg3":"📋 Tareas de hoy: llamada con Marco a las 11h · enviar propuesta a Estudio Nova · responder la factura de Laura","tg.msg4":"📈 Altas esta semana: 6 clientes nuevos (2 por Instagram, 4 por referidos) — MRR +18%","tg.msg5":"⏰ Pendiente: Ana lleva 5 días sin confirmar la renovación y Jordan no ha enviado el material de su sesión — ¿aviso a los dos?","tg.msg6":"Sí, adelante<span class=\"ticks\">✓✓</span>","tg.msg7":"Hecho ✅ Avisos enviados a Ana y Jordan — te digo en cuanto respondan.",
+    "sistemas.examples.kicker":"Ejemplos reales — funcionan igual para un coach online que para una agencia que escala.",
+    "fit.yes.h3":"Esto es para ti si...","fit.yes.li1":"◆ Eres coach online (fitness, negocio, idiomas, lo que sea) y contestas las mismas preguntas cada día","fit.yes.li2":"◆ Diriges una agencia y la captación u onboarding te quita más tiempo del que factura","fit.yes.li3":"◆ Tienes clientes recurrentes y no sabes quién está a punto de irse hasta que ya se ha ido","fit.yes.li4":"◆ Facturas ya de forma estable y quieres escalar sin montar un equipo entero",
+    "fit.no.h3":"Esto NO es para ti si...","fit.no.li1":"◆ Todavía no tienes clientes ni un servicio definido","fit.no.li2":"◆ Buscas un chatbot barato de plantilla, no un sistema a medida","fit.no.li3":"◆ No estás dispuesto a delegar ningún proceso de tu negocio","fit.no.li4":"◆ Quieres resultados sin cambiar nada de cómo operas hoy",
+    "svc7.h4":"Lanzamientos y estrategia de venta","svc7.p":"Calendario, oferta y copy listos para ejecutar, no para improvisar.",
+    "svc1.h4":"Resolución de dudas 24/7","svc1.p":"Responde dudas repetidas por WhatsApp o IG al instante.",
+    "svc2.h4":"Revisión de entregables","svc2.p":"Analiza el trabajo enviado por el cliente y da el primer feedback.",
+    "svc3.h4":"Formularios y onboarding","svc3.p":"Ficha completa de cada cliente nuevo, automáticamente.",
+    "svc4.h4":"Seguimiento y check-ins","svc4.p":"Pide avances y avisa de quién se está desenganchando.",
+    "svc5.h4":"Captación de clientes","svc5.p":"Cualifica el lead y agenda la llamada por ti.",
+    "svc6.h4":"Ventas y cobros","svc6.p":"Envía el cobro y recupera carritos abandonados solo.",
+    "svc8.h4":"Contabilidad y reporting","svc8.p":"Resumen claro de dónde ganas y dónde pierdes dinero.",
+    "sistemas.cta.p":"<span class=\"text-2xl\">🎁</span> ¿No sabes por dónde empezar? Diagnóstico gratis en 2 min — qué agentes te devuelven más horas y facturación esta semana.","sistemas.cta.btn":"Empezar diagnóstico gratuito →",
+    "precios.eyebrow":"04 · Precios · Quantum Stack","precios.h2":"Precio a medida, no de catálogo.","precios.p":"Rellena el diagnóstico y te damos una propuesta cerrada según qué herramientas conectes y qué sistemas construyamos juntos — con servidor propio o compartido, según lo que necesites.",
+    "precios.included.label":"Incluido en todos los planes","precios.included.i1":"Auditoría inicial","precios.included.i2":"Dashboard personalizado","precios.included.i3":"Actualizaciones mensuales","precios.included.i4":"Acceso por Telegram",
+    "precios.starter.name":"Starter","precios.starter.setup":"+ 497€ setup único","precios.starter.li1":"1 agente de IA a elegir","precios.starter.li2":"Conectado a WhatsApp o Instagram","precios.starter.li3":"Hasta 500 conversaciones/mes","precios.starter.li4":"Soporte por email","precios.starter.cta":"Empezar con Starter",
+    "precios.growth.badge":"Más elegido","precios.growth.name":"Growth","precios.growth.setup":"+ 997€ setup único","precios.growth.li1":"3 agentes (dudas + seguimiento + captación)","precios.growth.li2":"CRM básico incluido","precios.growth.li3":"Hasta 2.000 conversaciones/mes","precios.growth.li4":"Soporte prioritario + revisión mensual","precios.growth.cta":"Empezar con Growth",
+    "precios.scale.name":"Scale","precios.scale.price":"Desde 1.497€","precios.scale.setup":"Setup a medida","precios.scale.li1":"Agentes ilimitados, incluida revisión de técnica","precios.scale.li2":"Integraciones a medida con tus herramientas","precios.scale.li3":"Reporting semanal + account manager dedicado","precios.scale.li4":"Prioridad en nuevos agentes","precios.scale.cta":"Hablar de Scale",
+    "precios.per":"/mes","precios.custom":"A medida","precios.closedNote":"Precio cerrado en tu auditoría",
+    "precios.footnote":"Sin cifras genéricas: tu precio se cierra en la auditoría gratuita, según tus canales y volumen real.",
+    "proceso.eyebrow":"Cómo trabajamos","proceso.h2":"Del diagnóstico al sistema funcionando en tus manos.","proceso.p":"Este es el camino de Quantum Stack — al final, el sistema es tuyo y lo operas tú. Nosotros te acompañamos en cada fase.",
+    "proceso.s1.h4":"Auditoría en 48h","proceso.s1.p":"Rellenas la secuencia de <a href=\"/v2/diagnostico/\" class=\"text-white underline decoration-white/30 hover:decoration-white\">formularios de diagnóstico</a> y recibes tu auditoría completa en menos de 48h.",
+    "proceso.s2.h4":"Diseñamos","proceso.s2.p":"Con tu contexto, diseñamos qué agentes instalar primero y en qué orden.",
+    "proceso.s3.h4":"Implementamos","proceso.s3.p":"Reunión de implementación física del sistema: datos sensibles, conexiones y accesos (MCPs, CRM, canales).",
+    "proceso.s4.h4":"Manual","proceso.s4.p":"Te entregamos el manual de utilización — tú operas el sistema desde el día 1.",
+    "proceso.s5.h4":"Soporte","proceso.s5.p":"Seguimiento, mantenimiento y soporte continuo mientras lo operas tú.",
+    "contacto.eyebrow":"Hablemos","contacto.h2":"¿Partner o sistema de IA?<br>Cuéntanos y vemos qué encaja.","contacto.p":"Sin compromiso. Te decimos con franqueza si tu negocio encaja mejor en un partnership o en un plan de sistemas de IA — respondemos en menos de 24h.",
+    "contacto.f.nombre":"Nombre *","contacto.f.nombrePh":"Tu nombre","contacto.f.email":"Email *","contacto.f.emailPh":"tu@email.com","contacto.f.telefono":"Teléfono","contacto.f.telefonoPh":"+34 600 000 000","contacto.f.negocio":"Negocio / Instagram","contacto.f.negocioPh":"@tu_negocio",
+    "contacto.f.interes":"Te interesa","contacto.f.optSistemas":"Quantum Stack","contacto.f.optPartnership":"Quantum Venture","contacto.f.optNoSe":"No lo tengo claro",
+    "contacto.f.mensaje":"Cuéntanos en una línea qué te quita más tiempo","contacto.f.mensajePh":"Ej: contesto las mismas dudas de nutrición 20 veces al día",
+    "contacto.f.submit":"Enviar y que te contactemos →","contacto.f.sending":"Enviando…","contacto.f.success":"✓ Recibido — te contactamos en menos de 24h.","contacto.f.error":"No se pudo enviar. Escríbenos directo a hola@quantumventures.io",
+    "contacto.f.privacy":"Tus datos entran directo a nuestro CRM. Sin spam, sin newsletters — solo la respuesta a esto.",
+    "footer.tagline":"Quantum Venture y Quantum Stack para creadores. De la audiencia al imperio, con la división que corresponda a cada etapa.","footer.negocio":"Negocio","footer.contacto":"Contacto","footer.hablemos":"Hablemos →","footer.bottom":"Quantum Venture · Quantum Stack",
+    "toast.name":"Un coach online","toast.action":"activó su Agente de Retención hace 6 min",
+    "value.eyebrow":"Nuestro stack tecnológico","value.h2":"El motor detrás de negocios que escalan sin caos.",
+    "value.p":"Automatizamos lo repetitivo, instalamos IA donde antes había horas manuales, y ordenamos cada proceso para que tu negocio crezca sin que tengas que estar en todas partes a la vez.",
+    "story.eyebrow":"Dos caminos, un mismo destino","story.or":"o",
+    "story.c1.h3":"Construimos contigo","story.c1.p":"No lanzas sola. Ponemos nuestro equipo, nuestro capital y nuestro riesgo a tu servicio, y construimos la empresa a tu alrededor mientras tú sigues creando. Solo aceptamos a quien seleccionamos — aunque siempre puedes aplicar.","story.c1.cta":"Conoce el camino Venture",
+    "story.c2.h3":"Te damos las llaves","story.c2.p":"Instalamos el sistema completo de IA en tu negocio y te enseñamos a operarlo tú mismo, al 100% de su capacidad. Abierto a cualquiera que esté listo para escalar ya.","story.c2.cta":"Conoce el camino Stack",
+    "value.c1.h4":"Automatizaciones","value.c1.p":"Procesos que hoy haces a mano, funcionando solos — ventas, seguimiento, administración.",
+    "value.c2.h4":"Inteligencia Artificial","value.c2.p":"Agentes que atienden, cualifican y resuelven 24/7, sin que tú estés detrás de la pantalla.",
+    "value.c3.h4":"Organización","value.c3.p":"Un único sistema para clientes, tareas y datos — no seis herramientas sueltas que nadie revisa.",
+    "value.c4.h4":"Optimización de tiempo","value.c4.p":"Cada hora que antes perdías en lo operativo, ahora se destina a crear y decidir.",
+    "value.c5.h4":"Escalabilidad empresarial","value.c5.p":"Infraestructura pensada para crecer sin que el caos crezca contigo.",
+    "value.gw1.tag":"Por selección · Con aplicación abierta","value.gw1.h3":"Quantum Venture",
+    "value.gw1.p":"Construimos y operamos tu empresa contigo, de principio a fin. Nuestro equipo, nuestro capital, nuestro riesgo.","value.gw1.cta":"Descubre Quantum Venture →",
+    "value.gw2.tag":"Abierto a cualquier negocio","value.gw2.h3":"Quantum Stack",
+    "value.gw2.p":"Te damos el sistema completo de IA para que lo operes tú — con garantía de resultado.","value.gw2.cta":"Descubre Quantum Stack →",
+    "svc9.h4":"Recordatorios y confirmación de citas","svc9.p":"Avisa, confirma y reagenda automáticamente — se acabaron las faltas de última hora.",
+    "svc10.h4":"Encuestas y feedback automático","svc10.p":"Pide feedback tras cada entrega o compra y detecta insatisfacción antes de que se vaya.",
+    "svc11.h4":"Gestión de stock e inventario","svc11.p":"Avisa de roturas de stock y reordena antes de que sea tarde.",
+    "svc12.h4":"Soporte multiidioma 24/7","svc12.p":"Atiende a clientes en su idioma, sin contratar a nadie más.",
+    "nav.home":"Inicio",
+  },
+  en: {
+    "meta.title":"Quantum Ventures — Quantum Venture & Quantum Stack for creators",
+    "meta.description":"Two divisions: Quantum Venture builds your business with you, by invitation. Quantum Stack gives you the AI system to build it yourself.",
+    "nav.partnership":"Quantum Venture","nav.sistemas":"Quantum Stack","nav.precios":"Pricing","nav.proceso":"How we work","nav.cta":"Let's talk",
+    "slogan":"We audit. We automate. We measure. We evolve.",
+    "fusion.eyebrow":"The thesis","fusion.h2":"Two atoms. One fusion.","fusion.p":"In a star's core, two light atoms fuse into one under extreme pressure — releasing more energy than either had alone. It doesn't happen with just any atom: only under the right conditions.",
+    "fusion.result":"That energy isn't symbolic: it's content that becomes product, audience that becomes business, business that becomes empire.",
+    "hero.eyebrow":"QUANTUM VENTURE · QUANTUM STACK",
+    "hero.h1":"The private firm that turns<br>your audience into wealth.",
+    "hero.sub":"Quantum Venture builds your business with you. Quantum Stack gives you the system to build it yourself.",
+    "hero.cta1":"Book a call →","hero.cta2":"Tell us your case",
+    "hero.stat1":"70M+","hero.stat1l":"Followers across our partner network","hero.stat2":"Equity","hero.stat2l":"No fixed fee on partnerships","hero.stat3":"24/7","hero.stat3l":"AI agents running","hero.stat4":"&lt;2h","hero.stat4l":"First agent setup time",
+    "split.eyebrow":"01 · Two paths","split.h2":"You create, we activate your potential.",
+    "split.p":"<span class=\"text-white font-medium\">Quantum Venture</span> is by selection — we choose who to build with to make the most of their personal brand, though you can apply if you think you fit. <span class=\"text-white font-medium\">Quantum Stack</span> is open to any business ready to scale now.",
+    "split.p1.tag":"Exclusive · By invitation","split.p1.h3":"Quantum Venture",
+    "split.p1.p":"We select a handful of creators each year. No fixed fees — we win when you win. We build and run the entire company around you: you show up and create.",
+    "split.p1.li1":"◆ No fixed fees — our incentive is you, earning more","split.p1.li2":"◆ Full team running your business every day","split.p1.li3":"◆ By-invitation selection, very limited spots per year","split.p1.cta":"See Quantum Venture →",
+    "split.p2.tag":"For any business ready to start","split.p2.h3":"Quantum Stack",
+    "split.p2.p":"We give you the complete system — you run it, at 100% efficiency. Lower cost, more revenue, more free hours. With a results guarantee.",
+    "split.p2.li1":"◆ You run it — we give you the infrastructure and the manual","split.p2.li2":"◆ If your revenue doesn't grow in 2 months, we refund you","split.p2.li3":"◆ Installs on the channels you already use (WhatsApp, IG, email)","split.p2.cta":"See Quantum Stack →",
+    "partnership.eyebrow":"Quantum Venture","partnership.h2":"You create. We build the company.",
+    "partnership.p":"Quantum Venture is our venture building division. We choose most of the creators we build with, to make the most of their personal brand's potential — but if yours already has real traction, you can apply to join. Once in, we put our team, our working capital and our risk to work for your business, in exchange for a share of what we build together.",
+    "partnership.c1.h3":"Product and community","partnership.c1.p":"We design and run your membership, info product or scaled 1:1 with dedicated processes and team — not your free time.",
+    "partnership.c2.h3":"Acquisition and sales","partnership.c2.p":"Meta Ads, funnel, our own setters and closers. Every lead enters a pipeline with daily follow-up, not an unanswered DM inbox.",
+    "partnership.c3.h3":"Brand and expansion","partnership.c3.p":"From one product to a revenue portfolio: scheduled relaunches, new lines, new brands under your name.",
+    "partnership.fit.h3":"Do you fit the profile?","partnership.fit.p":"We look for creators with a real audience, something to sell already (or close to it) and the will to build something big — not a one-off launch or a weekend experiment.","partnership.fit.cta":"Apply to the partnership →",
+    "sistemas.eyebrow":"Quantum Stack","sistemas.h2":"More revenue, more margin, more time.",
+    "sistemas.p":"<span class=\"text-white font-medium\">We install all the infrastructure</span> — and the methodology to run it at 100%. Not a chatbot, and we don't run it for you: that's the Venture Partnership. Every euro returns more, and your time frees up for the one thing nobody can do for you: creating.",
+    "pillars.kicker":"What's included, start to finish.",
+    "pillars.p1.h4":"Full audit","pillars.p1.p":"Where is the money leaking? We look at your whole business before touching anything — order, processes, tools, bottlenecks.","pillars.p1.out":"→ Delivered: a prioritized report",
+    "pillars.p2.h4":"AI implementation","pillars.p2.p":"Lead gen, onboarding, follow-up, sales — everything you handle by hand today (or don't), automated end to end.","pillars.p2.out":"→ Delivered: agents live in days",
+    "pillars.p3.h4":"Custom dashboards","pillars.p3.p":"Stop guessing from your bank balance. A tailored panel with your real metrics — you see the impact, not guess at it.","pillars.p3.out":"→ Delivered: dashboard + Telegram access",
+    "pillars.p4.h4":"Constant updates","pillars.p4.p":"AI changes every month, and falling behind gets expensive. We integrate the new tools for you.","pillars.p4.out":"→ Delivered: monthly review included",
+    "mockup.who":"Retention Agent · WhatsApp","mockup.msg1":"I want to cancel my plan this month 😕","mockup.msg2":"Before anything — price or results? I can offer 2 months for the price of 1 if you stay 🔥<span class=\"ticks\">✓✓</span>","mockup.msg3":"Okay, give me that offer","mockup.msg4":"Done ✅ Offer applied, your plan stays active. Customer saved without you lifting a finger.<span class=\"ticks\">✓✓</span>","mockup.stat1":"Response","mockup.stat2":"Avg. time","mockup.stat3":"€ saved this month",
+    "sistemas.g.badge":"Guaranteed offer","sistemas.g.h3":"If in 2 months you don't have more profit and more free hours, we refund 100%.",
+    "sistemas.g.p":"No fine print. You don't pay for promises, you pay when it works — the risk is ours. You risk nothing.","sistemas.g.cta":"I want this guarantee →",
+    "sistemas.mobile.kicker":"Your whole business, in your pocket.","sistemas.mobile.p":"Email, calendars, tasks, campaigns, client data, alerts, feedback, reviews — all in one place, from your phone. No opening six different apps to know how your business is doing today.",
+    "sistemas.mobile.t1":"Email","sistemas.mobile.t2":"Calendars","sistemas.mobile.t3":"Tasks","sistemas.mobile.t4":"Campaigns","sistemas.mobile.t5":"Client data","sistemas.mobile.t6":"Alerts","sistemas.mobile.t7":"Feedback","sistemas.mobile.t8":"Reviews",
+    "dash.kicker":"Your creator profile, in one dashboard — with data you never tracked before.","dash.who":"Dashboard · Influencer profile","dash.followers":"New followers","dash.unfollows":"Unfollows","dash.engagement":"Avg. engagement","dash.roas":"Ad ROAS","dash.caption":"Follower growth — last 7 weeks.",
+    "dash.activityTitle":"Recent activity","dash.tagNew":"New","dash.tagFeatured":"Featured","dash.tagAlert":"Alert",
+    "dash.act1":"Brand collab closed","dash.act2":"Viral post: +12k likes","dash.act3":"3 negative comments flagged",
+    "tg.kicker":"Your dashboard, also from your own Telegram bot.","tg.who":"Your bot · Telegram","tg.msg1":"Morning 👋 what's on today?<span class=\"ticks\">✓✓</span>","tg.msg2":"I already went through your inbox overnight — here's what matters:","tg.msg3":"📋 Today: call with Marco at 11am · send the proposal to Estudio Nova · reply to Laura's invoice","tg.msg4":"📈 New clients this week: 6 (2 via Instagram, 4 referrals) — MRR +18%","tg.msg5":"⏰ Reminder: Ana hasn't confirmed her renewal in 5 days and Jordan hasn't sent his session material — want me to nudge both?","tg.msg6":"Yes, go ahead<span class=\"ticks\">✓✓</span>","tg.msg7":"Done ✅ Nudges sent to Ana and Jordan — I'll let you know when they reply.",
+    "sistemas.examples.kicker":"Real examples — the same for an online coach as for an agency scaling up.",
+    "fit.yes.h3":"This is for you if...","fit.yes.li1":"◆ You're an online coach (fitness, business, languages, anything) answering the same questions every day","fit.yes.li2":"◆ You run an agency and lead gen or onboarding eats more time than it bills","fit.yes.li3":"◆ You have recurring clients and don't know who's about to leave until they're gone","fit.yes.li4":"◆ You already bill steadily and want to scale without building a whole team",
+    "fit.no.h3":"This is NOT for you if...","fit.no.li1":"◆ You don't have clients or a defined service yet","fit.no.li2":"◆ You want a cheap template chatbot, not a custom system","fit.no.li3":"◆ You're not willing to delegate any part of your business","fit.no.li4":"◆ You want results without changing anything about how you operate today",
+    "svc7.h4":"Launches and sales strategy","svc7.p":"Calendar, offer and copy ready to execute, not improvise.",
+    "svc1.h4":"24/7 FAQ resolution","svc1.p":"Answers repeated questions over WhatsApp or IG instantly.",
+    "svc2.h4":"Deliverable review","svc2.p":"Analyzes the client's submitted work and gives the first feedback.",
+    "svc3.h4":"Forms and onboarding","svc3.p":"Full profile for every new client, automatically.",
+    "svc4.h4":"Follow-up and check-ins","svc4.p":"Requests progress and flags who's disengaging.",
+    "svc5.h4":"Client acquisition","svc5.p":"Qualifies the lead and books the call for you.",
+    "svc6.h4":"Sales and payments","svc6.p":"Sends the payment link and recovers abandoned carts on its own.",
+    "svc8.h4":"Bookkeeping and reporting","svc8.p":"A clear summary of where you're making — and losing — money.",
+    "sistemas.cta.p":"<span class=\"text-2xl\">🎁</span> Not sure where to start? Free 2-min diagnostic — which agents give you back the most hours and revenue this week.","sistemas.cta.btn":"Start the free diagnostic →",
+    "precios.eyebrow":"04 · Pricing · Quantum Stack","precios.h2":"A custom price, not off a catalog.","precios.p":"Fill out the diagnostic and we'll give you a fixed proposal based on which tools you connect and which systems we build together — with a dedicated or shared server, depending on what you need.",
+    "precios.included.label":"Included in every plan","precios.included.i1":"Initial audit","precios.included.i2":"Custom dashboard","precios.included.i3":"Monthly updates","precios.included.i4":"Telegram access",
+    "precios.starter.name":"Starter","precios.starter.setup":"+ €497 one-time setup","precios.starter.li1":"1 AI agent of your choice","precios.starter.li2":"Connected to WhatsApp or Instagram","precios.starter.li3":"Up to 500 conversations/month","precios.starter.li4":"Email support","precios.starter.cta":"Start with Starter",
+    "precios.growth.badge":"Most popular","precios.growth.name":"Growth","precios.growth.setup":"+ €997 one-time setup","precios.growth.li1":"3 agents (FAQs + follow-up + lead gen)","precios.growth.li2":"Basic CRM included","precios.growth.li3":"Up to 2,000 conversations/month","precios.growth.li4":"Priority support + monthly review","precios.growth.cta":"Start with Growth",
+    "precios.scale.name":"Scale","precios.scale.price":"From €1,497","precios.scale.setup":"Custom setup","precios.scale.li1":"Unlimited agents, including technique review","precios.scale.li2":"Custom integrations with your tools","precios.scale.li3":"Weekly reporting + dedicated account manager","precios.scale.li4":"Priority on new agents","precios.scale.cta":"Talk about Scale",
+    "precios.per":"/mo","precios.custom":"Custom","precios.closedNote":"Fixed price set during your audit",
+    "precios.footnote":"No generic numbers: your price is set during the free audit, based on your actual channels and volume.",
+    "proceso.eyebrow":"How we work","proceso.h2":"From diagnostic to a system running in your hands.","proceso.p":"This is the path for Quantum Stack — at the end, the system is yours and you run it. We're with you at every stage.",
+    "proceso.s1.h4":"Audit in 48h","proceso.s1.p":"You fill out the <a href=\"/v2/diagnostico/\" class=\"text-white underline decoration-white/30 hover:decoration-white\">diagnostic form sequence</a> and get your full audit back in under 48h.",
+    "proceso.s2.h4":"We design","proceso.s2.p":"Using your context, we design which agents to install first and in what order.",
+    "proceso.s3.h4":"We implement","proceso.s3.p":"Implementation meeting to physically set up the system: sensitive data, connections and access (MCPs, CRM, channels).",
+    "proceso.s4.h4":"Manual","proceso.s4.p":"We hand you the usage manual — you run the system from day 1.",
+    "proceso.s5.h4":"Support","proceso.s5.p":"Ongoing follow-up, maintenance and support while you run it.",
+    "contacto.eyebrow":"Let's talk","contacto.h2":"Partner or AI system?<br>Tell us and we'll see what fits.","contacto.p":"No strings attached. We'll tell you honestly whether your business fits better with a partnership or an AI systems plan — we reply in under 24h.",
+    "contacto.f.nombre":"Name *","contacto.f.nombrePh":"Your name","contacto.f.email":"Email *","contacto.f.emailPh":"you@email.com","contacto.f.telefono":"Phone","contacto.f.telefonoPh":"+1 000 000 0000","contacto.f.negocio":"Business / Instagram","contacto.f.negocioPh":"@your_business",
+    "contacto.f.interes":"You're interested in","contacto.f.optSistemas":"Quantum Stack","contacto.f.optPartnership":"Quantum Venture","contacto.f.optNoSe":"Not sure yet",
+    "contacto.f.mensaje":"Tell us in one line what takes up most of your time","contacto.f.mensajePh":"E.g.: I answer the same nutrition questions 20 times a day",
+    "contacto.f.submit":"Send and get contacted →","contacto.f.sending":"Sending…","contacto.f.success":"✓ Received — we'll contact you in under 24h.","contacto.f.error":"Couldn't send. Email us directly at hola@quantumventures.io",
+    "contacto.f.privacy":"Your data goes straight into our CRM. No spam, no newsletters — just the reply to this.",
+    "footer.tagline":"Quantum Venture and Quantum Stack for creators. From audience to empire, with the right division for each stage.","footer.negocio":"Business","footer.contacto":"Contact","footer.hablemos":"Let's talk →","footer.bottom":"Quantum Venture · Quantum Stack",
+    "toast.name":"An online coach","toast.action":"activated their Retention Agent 6 min ago",
+    "value.eyebrow":"Our technology stack","value.h2":"The engine behind businesses that scale without chaos.",
+    "value.p":"We automate the repetitive, install AI where manual hours used to go, and bring order to every process so your business grows without you having to be everywhere at once.",
+    "story.eyebrow":"Two paths, one destination","story.or":"or",
+    "story.c1.h3":"We build with you","story.c1.p":"You don't launch alone. We put our team, our capital and our risk to work, and build the company around you while you keep creating. We only take who we select — though you can always apply.","story.c1.cta":"See the Venture path",
+    "story.c2.h3":"We hand you the keys","story.c2.p":"We install the complete AI system in your business and teach you to run it yourself, at full capacity. Open to anyone ready to scale now.","story.c2.cta":"See the Stack path",
+    "value.c1.h4":"Automations","value.c1.p":"Processes you handle by hand today, running on their own — sales, follow-up, admin.",
+    "value.c2.h4":"Artificial Intelligence","value.c2.p":"Agents that respond, qualify and resolve 24/7, without you behind the screen.",
+    "value.c3.h4":"Organization","value.c3.p":"One single system for clients, tasks and data — not six scattered tools nobody checks.",
+    "value.c4.h4":"Time optimization","value.c4.p":"Every hour you used to lose on operations now goes toward creating and deciding.",
+    "value.c5.h4":"Business scalability","value.c5.p":"Infrastructure built to grow without the chaos growing with it.",
+    "value.gw1.tag":"By selection · Applications open","value.gw1.h3":"Quantum Venture",
+    "value.gw1.p":"We build and run your company with you, start to finish. Our team, our capital, our risk.","value.gw1.cta":"Discover Quantum Venture →",
+    "value.gw2.tag":"Open to any business","value.gw2.h3":"Quantum Stack",
+    "value.gw2.p":"We give you the complete AI system so you can run it yourself — with a results guarantee.","value.gw2.cta":"Discover Quantum Stack →",
+    "svc9.h4":"Appointment reminders & confirmations","svc9.p":"Notifies, confirms and reschedules automatically — no more last-minute no-shows.",
+    "svc10.h4":"Automatic surveys & feedback","svc10.p":"Asks for feedback after every delivery or purchase and catches dissatisfaction before they leave.",
+    "svc11.h4":"Stock & inventory management","svc11.p":"Flags stockouts and reorders before it's too late.",
+    "svc12.h4":"24/7 multilingual support","svc12.p":"Serves customers in their own language, without hiring anyone else.",
+    "nav.home":"Home",
+  },
+  ru: {
+    "meta.title":"Quantum Ventures — Quantum Venture и Quantum Stack для авторов",
+    "meta.description":"Два направления: Quantum Venture строит ваш бизнес вместе с вами, по приглашению. Quantum Stack даёт вам ИИ-систему, чтобы вы построили его сами.",
+    "nav.partnership":"Quantum Venture","nav.sistemas":"Quantum Stack","nav.precios":"Цены","nav.proceso":"Как мы работаем","nav.cta":"Обсудим",
+    "slogan":"Аудит. Автоматизация. Измерение. Эволюция.",
+    "fusion.eyebrow":"Наш тезис","fusion.h2":"Два атома. Одна фузия.","fusion.p":"В ядре звезды два лёгких атома сливаются в один под экстремальным давлением — и высвобождают больше энергии, чем было у каждого по отдельности. Это происходит не с любым атомом: только при подходящих условиях.",
+    "fusion.result":"Эта энергия не символична: это контент, который становится продуктом, аудитория, которая становится бизнесом, бизнес, который становится империей.",
+    "hero.eyebrow":"QUANTUM VENTURE · QUANTUM STACK",
+    "hero.h1":"Частная фирма, которая превращает<br>вашу аудиторию в капитал.",
+    "hero.sub":"Quantum Venture строит ваш бизнес вместе с вами. Quantum Stack даёт систему, чтобы вы построили его сами.",
+    "hero.cta1":"Забронировать звонок →","hero.cta2":"Расскажите о своём случае",
+    "hero.stat1":"70M+","hero.stat1l":"Подписчиков в сети партнёров","hero.stat2":"Доля","hero.stat2l":"Без фиксированной комиссии в партнёрстве","hero.stat3":"24/7","hero.stat3l":"ИИ-агенты в работе","hero.stat4":"&lt;2ч","hero.stat4l":"Настройка первого агента",
+    "split.eyebrow":"01 · Два пути","split.h2":"Вы создаёте, мы раскрываем ваш потенциал.",
+    "split.p":"В <span class=\"text-white font-medium\">Quantum Venture</span> попадают по отбору — мы выбираем, с кем строить, чтобы максимально раскрыть потенциал личного бренда, но вы можете подать заявку, если считаете, что подходите. <span class=\"text-white font-medium\">Quantum Stack</span> открыт для любого бизнеса, готового расти уже сейчас.",
+    "split.p1.tag":"Эксклюзивно · По приглашению","split.p1.h3":"Quantum Venture",
+    "split.p1.p":"Мы выбираем горстку авторов в год. Без фиксированных гонораров — мы зарабатываем, когда зарабатываете вы. Мы строим и управляем всей компанией вокруг вас: вы просто появляетесь и создаёте.",
+    "split.p1.li1":"◆ Без фиксированных гонораров — наш стимул это вы, зарабатывающий больше","split.p1.li2":"◆ Полноценная команда управляет вашим бизнесом ежедневно","split.p1.li3":"◆ Отбор по приглашению, крайне ограниченное число мест в год","split.p1.cta":"Смотреть Quantum Venture →",
+    "split.p2.tag":"Для любого бизнеса, готового начать","split.p2.h3":"Quantum Stack",
+    "split.p2.p":"Мы даём вам полную систему — вы управляете ею сами, со 100% эффективностью. Меньше затрат, больше выручки, больше свободного времени. С гарантией результата.",
+    "split.p2.li1":"◆ Управляете вы — мы даём инфраструктуру и инструкцию","split.p2.li2":"◆ Если выручка не вырастет за 2 месяца, мы вернём деньги","split.p2.li3":"◆ Устанавливается поверх ваших текущих каналов (WhatsApp, IG, email)","split.p2.cta":"Смотреть Quantum Stack →",
+    "partnership.eyebrow":"Quantum Venture","partnership.h2":"Вы создаёте. Мы строим компанию.",
+    "partnership.p":"Quantum Venture — наше направление венчурного строительства. Мы сами выбираем большинство авторов, с которыми строим, чтобы максимально раскрыть потенциал их личного бренда — но если у вашего уже есть реальная тяга, вы можете подать заявку. Внутри мы предоставляем свою команду, оборотный капитал и берём на себя риск — в обмен на долю в том, что строим вместе.",
+    "partnership.c1.h3":"Продукт и сообщество","partnership.c1.p":"Мы разрабатываем и ведём membership, инфопродукт или масштабируемый формат 1:1 с выделенными процессами и командой — а не за счёт вашего свободного времени.",
+    "partnership.c2.h3":"Привлечение и продажи","partnership.c2.p":"Meta Ads, воронка, собственные setters и closers. Каждый лид попадает в пайплайн с ежедневным сопровождением, а не в непрочитанные личные сообщения.",
+    "partnership.c3.h3":"Бренд и экспансия","partnership.c3.p":"От одного продукта к портфелю источников дохода: запланированные релончи, новые линейки, новые бренды под вашим именем.",
+    "partnership.fit.h3":"Подходите ли вы под профиль?","partnership.fit.p":"Мы ищем авторов с реальной аудиторией, тем, что уже продаётся (или почти) и желанием построить что-то большое — а не разовый запуск или эксперимент на выходные.","partnership.fit.cta":"Подать заявку на партнёрство →",
+    "sistemas.eyebrow":"Quantum Stack","sistemas.h2":"Больше выручки, больше маржи, больше времени.",
+    "sistemas.p":"<span class=\"text-white font-medium\">Мы устанавливаем всю инфраструктуру</span> — и методологию, чтобы вы управляли ею со 100% эффективностью. Это не чат-бот, и мы не управляем им за вас — это венчурное партнёрство. Каждый евро приносит больше, а ваше время освобождается для единственного, что за вас никто не сделает — создавать.",
+    "pillars.kicker":"Что входит, от начала до конца.",
+    "pillars.p1.h4":"Полный аудит","pillars.p1.p":"Где утекают деньги? Смотрим на весь ваш бизнес, прежде чем что-то менять — порядок, процессы, инструменты, узкие места.","pillars.p1.out":"→ Результат: отчёт с приоритетами",
+    "pillars.p2.h4":"Внедрение ИИ","pillars.p2.p":"Привлечение клиентов, онбординг, сопровождение, продажи — всё, что вы сегодня делаете вручную (или не делаете), автоматизировано от начала до конца.","pillars.p2.out":"→ Результат: агенты работают за дни",
+    "pillars.p3.h4":"Персональные дашборды","pillars.p3.p":"Хватит гадать по остатку на счёте. Панель под вас с реальными метриками — вы видите эффект, а не гадаете о нём.","pillars.p3.out":"→ Результат: панель + доступ в Telegram",
+    "pillars.p4.h4":"Постоянные обновления","pillars.p4.p":"ИИ меняется каждый месяц, и отставание дорого обходится. Мы внедряем новые инструменты за вас.","pillars.p4.out":"→ Результат: ежемесячный обзор включён",
+    "mockup.who":"Агент удержания · WhatsApp","mockup.msg1":"Хочу отменить подписку в этом месяце 😕","mockup.msg2":"Сначала скажите — дело в цене или в результате? Могу дать 2 месяца по цене одного, если останетесь 🔥<span class=\"ticks\">✓✓</span>","mockup.msg3":"Хорошо, давайте это предложение","mockup.msg4":"Готово ✅ Предложение применено, подписка активна. Клиент удержан без вашего участия.<span class=\"ticks\">✓✓</span>","mockup.stat1":"Ответ","mockup.stat2":"Среднее время","mockup.stat3":"Спасено за месяц (€)",
+    "sistemas.g.badge":"Предложение с гарантией","sistemas.g.h3":"Если за 2 месяца не станет больше прибыли и свободного времени, мы вернём 100%.",
+    "sistemas.g.p":"Без мелкого шрифта. Вы не платите за обещания, вы платите, когда это работает — риск берём на себя мы. Вы не рискуете ничем.","sistemas.g.cta":"Хочу эту гарантию →",
+    "sistemas.mobile.kicker":"Весь ваш бизнес — в кармане.","sistemas.mobile.p":"Email, календари, задачи, кампании, данные клиентов, уведомления, обратная связь, отчёты — всё в одном месте, с телефона. Без открытия шести разных приложений, чтобы узнать, как идут дела сегодня.",
+    "sistemas.mobile.t1":"Email","sistemas.mobile.t2":"Календари","sistemas.mobile.t3":"Задачи","sistemas.mobile.t4":"Кампании","sistemas.mobile.t5":"Данные клиентов","sistemas.mobile.t6":"Уведомления","sistemas.mobile.t7":"Обратная связь","sistemas.mobile.t8":"Отчёты",
+    "dash.kicker":"Ваш профиль автора на одной панели — с данными, которые вы раньше не отслеживали.","dash.who":"Панель управления · Профиль инфлюенсера","dash.followers":"Новые подписчики","dash.unfollows":"Отписки","dash.engagement":"Средняя вовлечённость","dash.roas":"ROAS по рекламе","dash.caption":"Рост подписчиков — последние 7 недель.",
+    "dash.activityTitle":"Недавняя активность","dash.tagNew":"Новый","dash.tagFeatured":"В топе","dash.tagAlert":"Внимание",
+    "dash.act1":"Заключена коллаборация с брендом","dash.act2":"Вирусный пост: +12k лайков","dash.act3":"Обнаружено 3 негативных комментария",
+    "tg.kicker":"Ваша панель — и в собственном Telegram-боте.","tg.who":"Ваш бот · Telegram","tg.msg1":"Доброе утро 👋 что у меня сегодня?<span class=\"ticks\">✓✓</span>","tg.msg2":"Я уже просмотрел вашу почту за ночь — вот что важно:","tg.msg3":"📋 Сегодня: звонок с Марко в 11:00 · отправить предложение Estudio Nova · ответить по счёту Лауры","tg.msg4":"📈 Новые клиенты за неделю: 6 (2 из Instagram, 4 по рекомендациям) — MRR +18%","tg.msg5":"⏰ Напоминание: Ана 5 дней не подтверждает продление, а Джордан не прислал материалы сессии — напомнить обоим?","tg.msg6":"Да, давай<span class=\"ticks\">✓✓</span>","tg.msg7":"Готово ✅ Напоминания отправлены Ане и Джордану — сообщу, как только ответят.",
+    "sistemas.examples.kicker":"Реальные примеры — работает одинаково для онлайн-коуча и для агентства, которое масштабируется.",
+    "fit.yes.h3":"Это для вас, если...","fit.yes.li1":"◆ Вы онлайн-коуч (фитнес, бизнес, языки — что угодно) и отвечаете на одни и те же вопросы каждый день","fit.yes.li2":"◆ Вы ведёте агентство, и привлечение или онбординг клиентов съедают больше времени, чем приносят денег","fit.yes.li3":"◆ У вас есть постоянные клиенты, и вы не знаете, кто вот-вот уйдёт, пока он не ушёл","fit.yes.li4":"◆ У вас уже стабильный доход, и вы хотите расти без найма целой команды",
+    "fit.no.h3":"Это НЕ для вас, если...","fit.no.li1":"◆ У вас ещё нет клиентов или чёткой услуги","fit.no.li2":"◆ Вам нужен дешёвый шаблонный чат-бот, а не система под задачу","fit.no.li3":"◆ Вы не готовы делегировать ни один процесс своего бизнеса","fit.no.li4":"◆ Вы хотите результат, ничего не меняя в том, как работаете сейчас",
+    "svc7.h4":"Запуски и стратегия продаж","svc7.p":"Календарь, предложение и текст готовы к исполнению, не к импровизации.",
+    "svc1.h4":"Ответы на вопросы 24/7","svc1.p":"Мгновенно отвечает на повторяющиеся вопросы в WhatsApp или IG.",
+    "svc2.h4":"Проверка результатов","svc2.p":"Анализирует присланную клиентом работу и даёт первую обратную связь.",
+    "svc3.h4":"Анкеты и онбординг","svc3.p":"Полная карточка каждого нового клиента, автоматически.",
+    "svc4.h4":"Сопровождение и чек-ины","svc4.p":"Запрашивает прогресс и сигнализирует, кто теряет вовлечённость.",
+    "svc5.h4":"Привлечение клиентов","svc5.p":"Квалифицирует лид и назначает звонок за вас.",
+    "svc6.h4":"Продажи и оплаты","svc6.p":"Присылает ссылку на оплату и возвращает брошенные корзины сам.",
+    "svc8.h4":"Бухгалтерия и отчётность","svc8.p":"Понятная сводка о том, где вы зарабатываете, а где теряете.",
+    "sistemas.cta.p":"<span class=\"text-2xl\">🎁</span> Не знаете, с чего начать? Бесплатная диагностика за 2 минуты — какие агенты вернут больше часов и выручки уже на этой неделе.","sistemas.cta.btn":"Начать бесплатную диагностику →",
+    "precios.eyebrow":"04 · Цены · Quantum Stack","precios.h2":"Цена под вас, а не по каталогу.","precios.p":"Заполните диагностику, и мы дадим фиксированное предложение — в зависимости от того, какие инструменты вы подключите и какие системы мы построим вместе, с выделенным или общим сервером, смотря что вам нужно.",
+    "precios.included.label":"Включено в каждый тариф","precios.included.i1":"Первичный аудит","precios.included.i2":"Персональный дашборд","precios.included.i3":"Ежемесячные обновления","precios.included.i4":"Доступ через Telegram",
+    "precios.starter.name":"Starter","precios.starter.setup":"+ 497€ разовая настройка","precios.starter.li1":"1 ИИ-агент на выбор","precios.starter.li2":"Подключение к WhatsApp или Instagram","precios.starter.li3":"До 500 диалогов/месяц","precios.starter.li4":"Поддержка по email","precios.starter.cta":"Начать со Starter",
+    "precios.growth.badge":"Самый популярный","precios.growth.name":"Growth","precios.growth.setup":"+ 997€ разовая настройка","precios.growth.li1":"3 агента (вопросы + сопровождение + привлечение)","precios.growth.li2":"Базовая CRM включена","precios.growth.li3":"До 2 000 диалогов/месяц","precios.growth.li4":"Приоритетная поддержка + ежемесячный обзор","precios.growth.cta":"Начать с Growth",
+    "precios.scale.name":"Scale","precios.scale.price":"От 1 497€","precios.scale.setup":"Индивидуальная настройка","precios.scale.li1":"Неограниченное число агентов, включая проверку техники","precios.scale.li2":"Индивидуальные интеграции с вашими инструментами","precios.scale.li3":"Еженедельная отчётность + выделенный менеджер","precios.scale.li4":"Приоритет на новых агентов","precios.scale.cta":"Обсудить Scale",
+    "precios.per":"/мес","precios.custom":"Индивидуально","precios.closedNote":"Фиксированная цена по итогам аудита",
+    "precios.footnote":"Без общих цифр: ваша цена определяется на бесплатном аудите, с учётом ваших каналов и объёма.",
+    "proceso.eyebrow":"Как мы работаем","proceso.h2":"От диагностики до системы, работающей в ваших руках.","proceso.p":"Это путь Quantum Stack — в итоге система принадлежит вам, и управляете ею вы. Мы сопровождаем вас на каждом этапе.",
+    "proceso.s1.h4":"Аудит за 48 часов","proceso.s1.p":"Вы заполняете серию <a href=\"/v2/diagnostico/\" class=\"text-white underline decoration-white/30 hover:decoration-white\">диагностических форм</a> и получаете полный аудит менее чем за 48 часов.",
+    "proceso.s2.h4":"Проектируем","proceso.s2.p":"На основе вашего контекста определяем, каких агентов устанавливать первыми и в каком порядке.",
+    "proceso.s3.h4":"Внедряем","proceso.s3.p":"Встреча по физическому внедрению системы: чувствительные данные, подключения и доступы (MCP, CRM, каналы).",
+    "proceso.s4.h4":"Инструкция","proceso.s4.p":"Передаём вам инструкцию по использованию — вы управляете системой с первого дня.",
+    "proceso.s5.h4":"Поддержка","proceso.s5.p":"Постоянное сопровождение, обслуживание и поддержка, пока вы управляете системой.",
+    "contacto.eyebrow":"Обсудим","contacto.h2":"Партнёрство или ИИ-система?<br>Расскажите нам, и мы поймём, что подходит.","contacto.p":"Без обязательств. Мы честно скажем, подходит ли ваш бизнес больше для партнёрства или для плана ИИ-систем — ответим в течение 24 часов.",
+    "contacto.f.nombre":"Имя *","contacto.f.nombrePh":"Ваше имя","contacto.f.email":"Email *","contacto.f.emailPh":"you@email.com","contacto.f.telefono":"Телефон","contacto.f.telefonoPh":"+7 900 000 00 00","contacto.f.negocio":"Бизнес / Instagram","contacto.f.negocioPh":"@ваш_бизнес",
+    "contacto.f.interes":"Вас интересует","contacto.f.optSistemas":"Quantum Stack","contacto.f.optPartnership":"Quantum Venture","contacto.f.optNoSe":"Пока не уверен(а)",
+    "contacto.f.mensaje":"Одной строкой — что отнимает больше всего времени","contacto.f.mensajePh":"Например: отвечаю на одни и те же вопросы о питании 20 раз в день",
+    "contacto.f.submit":"Отправить и получить ответ →","contacto.f.sending":"Отправка…","contacto.f.success":"✓ Получено — свяжемся с вами в течение 24 часов.","contacto.f.error":"Не удалось отправить. Напишите нам напрямую на hola@quantumventures.io",
+    "contacto.f.privacy":"Ваши данные попадают прямо в нашу CRM. Без спама, без рассылок — только ответ на это сообщение.",
+    "footer.tagline":"Quantum Venture и Quantum Stack для авторов. От аудитории до империи — с нужным направлением на каждом этапе.","footer.negocio":"Бизнес","footer.contacto":"Контакты","footer.hablemos":"Обсудим →","footer.bottom":"Quantum Venture · Quantum Stack",
+    "toast.name":"Онлайн-коуч","toast.action":"подключил своего агента удержания 6 минут назад",
+    "value.eyebrow":"Наш технологический стек","value.h2":"Двигатель для бизнеса, который растёт без хаоса.",
+    "value.p":"Мы автоматизируем рутину, внедряем ИИ там, где раньше уходили часы ручного труда, и наводим порядок в каждом процессе, чтобы ваш бизнес рос без необходимости быть везде одновременно.",
+    "story.eyebrow":"Два пути, одна цель","story.or":"или",
+    "story.c1.h3":"Мы строим вместе с вами","story.c1.p":"Вы не начинаете в одиночку. Мы вкладываем свою команду, капитал и риск и строим компанию вокруг вас, пока вы продолжаете создавать. Мы берём только тех, кого выбираем сами — но вы всегда можете подать заявку.","story.c1.cta":"Узнать про путь Venture",
+    "story.c2.h3":"Мы передаём вам ключи","story.c2.p":"Мы устанавливаем полную ИИ-систему в вашем бизнесе и учим вас управлять ею самостоятельно, на полную мощность. Открыто для всех, кто готов расти уже сейчас.","story.c2.cta":"Узнать про путь Stack",
+    "value.c1.h4":"Автоматизация","value.c1.p":"Процессы, которые сегодня вы делаете вручную, теперь работают сами — продажи, сопровождение, администрирование.",
+    "value.c2.h4":"Искусственный интеллект","value.c2.p":"Агенты отвечают, квалифицируют и решают вопросы 24/7, без вашего постоянного участия.",
+    "value.c3.h4":"Организация","value.c3.p":"Единая система для клиентов, задач и данных — а не шесть разрозненных инструментов, которые никто не проверяет.",
+    "value.c4.h4":"Оптимизация времени","value.c4.p":"Каждый час, который раньше уходил на операционку, теперь идёт на создание и принятие решений.",
+    "value.c5.h4":"Масштабируемость бизнеса","value.c5.p":"Инфраструктура, созданная расти без роста хаоса вместе с ней.",
+    "value.gw1.tag":"По отбору · Заявки открыты","value.gw1.h3":"Quantum Venture",
+    "value.gw1.p":"Мы строим и управляем вашей компанией вместе с вами, от начала до конца. Наша команда, наш капитал, наш риск.","value.gw1.cta":"Узнать про Quantum Venture →",
+    "value.gw2.tag":"Открыто для любого бизнеса","value.gw2.h3":"Quantum Stack",
+    "value.gw2.p":"Мы даём вам полную ИИ-систему, чтобы вы управляли ею сами — с гарантией результата.","value.gw2.cta":"Узнать про Quantum Stack →",
+    "svc9.h4":"Напоминания и подтверждение встреч","svc9.p":"Уведомляет, подтверждает и переносит встречи автоматически — больше никаких срывов в последний момент.",
+    "svc10.h4":"Автоматические опросы и обратная связь","svc10.p":"Запрашивает отзыв после каждой поставки или покупки и замечает недовольство до того, как клиент уйдёт.",
+    "svc11.h4":"Управление складом и запасами","svc11.p":"Предупреждает о нехватке товара и переоформляет заказ вовремя.",
+    "svc12.h4":"Многоязычная поддержка 24/7","svc12.p":"Обслуживает клиентов на их языке, без найма дополнительных сотрудников.",
+    "nav.home":"Главная",
+  }
+};
+const LANGS = ["es","en","ru"];
+let currentLang = "es";
+const SCROLL_TAG_LABELS = {
+  partnership: { es:"Quantum Venture", en:"Quantum Venture", ru:"Quantum Venture" },
+  sistemas: { es:"Quantum Stack", en:"Quantum Stack", ru:"Quantum Stack" }
+};
+function updateScrollTag(){
+  const tag = document.getElementById('scrollTag');
+  if(!tag || !tag.dataset.mode) return;
+  const labels = SCROLL_TAG_LABELS[tag.dataset.mode];
+  if(labels) tag.textContent = labels[currentLang] || labels.es;
+}
+function setLang(lang){
+  if(!I18N[lang]) lang = "es";
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    const k = el.getAttribute("data-i18n");
+    if(dict[k] != null) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){
+    const k = el.getAttribute("data-i18n-placeholder");
+    if(dict[k] != null) el.setAttribute("placeholder", dict[k]);
+  });
+  if(dict["meta.title"]) document.title = dict["meta.title"];
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if(metaDesc && dict["meta.description"]) metaDesc.setAttribute("content", dict["meta.description"]);
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+  try { localStorage.setItem("qv_lang", lang); } catch(e){}
+  updateScrollTag();
+}
+(function initLang(){
+  let saved = null;
+  try { saved = localStorage.getItem("qv_lang"); } catch(e){}
+  const nav = (navigator.language || "es").slice(0,2).toLowerCase();
+  const initial = LANGS.indexOf(saved) >= 0 ? saved : (LANGS.indexOf(nav) >= 0 ? nav : "es");
+  setLang(initial);
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+})();
+
+(function initScrollTag(){
+  const tag = document.getElementById('scrollTag');
+  if(!tag || !('IntersectionObserver' in window)) return;
+  const modes = ['partnership','sistemas'];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if(!entry.isIntersecting) {
+        if(tag.dataset.mode === entry.target.id){ tag.classList.remove('show','mode-sistemas'); tag.dataset.mode=''; }
+        return;
+      }
+      tag.dataset.mode = entry.target.id;
+      tag.classList.add('show');
+      tag.classList.toggle('mode-sistemas', entry.target.id === 'sistemas');
+      updateScrollTag();
+    });
+  }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+  modes.forEach((id) => { const el = document.getElementById(id); if(el) io.observe(el); });
+})();
+
+const leadForm = document.getElementById('leadForm');
+const leadMsg = document.getElementById('leadMsg');
+const leadSubmit = document.getElementById('leadSubmit');
+if (leadForm) leadForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(leadForm).entries());
+  const dict = I18N[currentLang] || I18N.es;
+  leadSubmit.disabled = true;
+  leadSubmit.textContent = dict["contacto.f.sending"];
+  leadMsg.classList.add('hidden');
+  try {
+    const r = await fetch('https://qv-audit.128.140.44.162.sslip.io/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error('bad status');
+    leadForm.reset();
+    leadMsg.textContent = dict["contacto.f.success"];
+    leadMsg.className = 'text-sm mt-4 text-center text-[#6d6dfb]';
+  } catch (err) {
+    leadMsg.textContent = dict["contacto.f.error"];
+    leadMsg.className = 'text-sm mt-4 text-center text-red-400';
+  } finally {
+    leadSubmit.disabled = false;
+    leadSubmit.textContent = dict["contacto.f.submit"];
+  }
+});
+</script>
+</body>
+</html>
